@@ -1,0 +1,15 @@
+node_modules
+dist
+.wrangler
+.tools
+package-lock.json
+entwurf.png
+backups
+test-results
+playwright-report
+coverage
+wrangler.jsonc
+.dev.vars
+.dev.vars.*
+.env
+.env.*

@@ -1,0 +1,6 @@
+AUTH_MODE="passkey"
+RP_ID="localhost"
+ORIGIN="http://localhost:8787"
+# Generated hashes belong only in the ignored .dev.vars file.
+# Passkeys: npm run setup:local
+# Shared link instead: npm run access:local

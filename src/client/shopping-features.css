@@ -1,0 +1,286 @@
+/* Text controls keep their readable size in Safari, including nested dialogs. */
+:root input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html:root select,
+html:root textarea,
+html:root [contenteditable='true'] {
+  font-size: max(16px, 1em);
+}
+:root .sheet-backdrop,
+:root .scanner-backdrop,
+:root .shopping-mode {
+  top: var(--app-viewport-top, 0px);
+  bottom: auto;
+  height: var(--app-viewport-height, 100dvh);
+}
+:root .sheet {
+  max-height: calc(100% - 12px);
+}
+:root .barcode-scanner {
+  max-height: 100%;
+}
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 8px;
+}
+.list-view .app-header {
+  margin-bottom: 0;
+}
+.list-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+.list-meta .open-count {
+  white-space: nowrap;
+}
+.list-meta .sync-indicator {
+  margin: 0;
+  min-width: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.shopping-mode-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.list-view .list-progress {
+  font-size: 11px;
+}
+.list-view .list-progress progress {
+  height: 4px;
+  margin-top: 4px;
+}
+.list-view .toolbar {
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .app-main.list-view {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+}
+.quick-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+.category-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.category-drag-handle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.category-dragging {
+  position: relative;
+  z-index: 5;
+  box-shadow: var(--shadow);
+  will-change: transform;
+}
+.category-dragging .category-drag-handle {
+  cursor: grabbing;
+  color: var(--blue);
+}
+.category-header {
+  gap: 7px;
+  padding: 4px 12px 4px 3px;
+}
+.category-header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quick-details .field {
+  min-width: 0;
+  margin: 0;
+}
+.quick-details input,
+.quick-details select {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 6px;
+  min-height: 44px;
+}
+.quick-suggestions button {
+  min-height: 44px;
+}
+.quick-suggestions {
+  max-height: min(220px, calc(var(--app-viewport-height, 100dvh) * 0.3));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.list-actions > button {
+  flex-shrink: 0;
+}
+.list-progress {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.list-progress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.list-progress [role='status'] {
+  color: #21804c;
+}
+.list-progress progress {
+  width: 100%;
+  height: 6px;
+  margin-top: 8px;
+  accent-color: var(--blue);
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  display: block;
+}
+.list-progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.list-progress progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 5px;
+}
+.completed-clear {
+  min-height: 44px;
+  padding: 10px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.history-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.history-clear {
+  color: #d83546;
+}
+.duplicate-existing {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 12px 0;
+  background: var(--card);
+}
+.duplicate-existing p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.duplicate-existing .duplicate-barcode {
+  color: var(--blue);
+  font-weight: 600;
+}
+.duplicate-choice > button {
+  margin-bottom: 10px;
+}
+.duplicate-choice .field {
+  margin-top: 12px;
+}
+.invitation-share {
+  display: grid;
+  gap: 12px;
+}
+.settings-section.link-box {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 16px;
+}
+.access-share-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+}
+.access-share-panel h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+.access-share-panel > .text-button {
+  margin: 8px 0;
+}
+.access-share-note {
+  margin: 16px 0;
+  font-size: 13px;
+}
+.invitation-qr {
+  padding: 10px;
+  background: #fff;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px auto;
+  border-radius: 12px;
+}
+.invitation-qr svg {
+  width: min(256px, 100%);
+  height: auto;
+  display: block;
+}
+.invitation-share p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.invitation-share > input {
+  width: 100%;
+}
+.barcode-association {
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.barcode-association > .text-button {
+  margin-top: 5px;
+}
+@media (max-width: 420px) {
+  .list-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .list-actions > button {
+    align-self: flex-start;
+    min-height: 46px;
+  }
+  .history-row {
+    flex-wrap: wrap;
+  }
+  .history-item-actions {
+    margin-left: auto;
+  }
+}
