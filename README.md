@@ -1,4 +1,4 @@
-# Gemeinsame Einkaufsliste
+# einkaufsliste-pwa-workers-dev
 
 Eine private Einkaufsliste für bis zu fünf Personen, als installierbare PWA auf Cloudflare Workers mit D1. React, TypeScript und IndexedDB ermöglichen Änderungen ohne Verbindung; der eigene Worker synchronisiert sie anschließend.
 
@@ -17,8 +17,8 @@ Die folgenden Befehle sind für PowerShell geschrieben. Unter anderen Shells die
 
 ```powershell
 $repository = Read-Host "HTTPS-URL des Git-Repositories"
-git clone $repository einkaufsliste
-cd einkaufsliste
+git clone $repository einkaufsliste-pwa-workers-dev
+cd einkaufsliste-pwa-workers-dev
 npm ci
 npm run configure
 npm run db:migrate
