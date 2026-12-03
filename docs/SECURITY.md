@@ -2,6 +2,8 @@
 
 ## Zugang und lokale Daten
 
+Neue Einrichtungsvorlagen verwenden den gemeinsamen Linkzugang. Passkeys bleiben ein bewusst wählbarer zusätzlicher Modus; bestehende Konfigurationen, Tokens und Sitzungen werden durch die Vorlagenänderung nicht verändert.
+
 Die öffentliche App-Shell enthält keine Einkaufsdaten. Fachliche APIs erfordern eine serverseitige Sitzung; Rollen werden im Worker geprüft. Mutierende Browseranfragen benötigen die konfigurierte Origin und JSON. SQL nutzt Bind-Parameter, Nutzereingaben bleiben Text. CSP und feste Anbieter-Allowlisten begrenzen externe Inhalte. Anmeldung und Tokenendpunkte besitzen persistente Rate-Limits.
 
 Produktiv sind Cookies Secure, HttpOnly und SameSite mit etwa 30 Tagen Laufzeit. D1 speichert nur Sitzungshashes. HTTP ist ausschließlich für eng begrenzte localhost-Entwicklung vorgesehen. Abmelden widerruft die Sitzung, erhält aber benutzergetrennte Einkaufsdaten und ungesendete Änderungen in IndexedDB. Browserprofile und IndexedDB sind keine verschlüsselte Ablage; Website-Daten erst nach Synchronisierung löschen.

@@ -4,8 +4,10 @@ import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const root = process.cwd();
-const shared = process.argv.includes('--shared');
-const port = shared ? 8789 : 8788;
+const demo = process.argv.includes('--demo');
+const shared = demo || process.argv.includes('--shared');
+const port = demo ? 8790 : shared ? 8789 : 8788;
+const origin = demo ? `https://einkaufsliste.example.invalid:${port}` : `http://localhost:${port}`;
 const testRoot = resolve('.wrangler', `e2e-${shared ? 'shared' : 'passkey'}-${randomUUID()}`);
 const configPath = join(testRoot, 'wrangler.json');
 const persistence = join(testRoot, 'state');
@@ -37,8 +39,8 @@ await writeFile(
       ],
       vars: {
         AUTH_MODE: shared ? 'shared-link' : 'passkey',
-        ORIGIN: `http://localhost:${port}`,
-        RP_ID: 'localhost',
+        ORIGIN: origin,
+        RP_ID: new URL(origin).hostname,
         [shared ? 'SHARED_ACCESS_TOKEN_HASH' : 'SETUP_TOKEN_HASH']: createHash('sha256')
           .update(testToken)
           .digest('hex'),
@@ -87,6 +89,7 @@ const server = spawn(
     'localhost',
     '--port',
     String(port),
+    ...(demo ? ['--local-protocol', 'https'] : []),
     '--config',
     configPath,
     '--persist-to',

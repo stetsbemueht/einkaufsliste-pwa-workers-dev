@@ -31,6 +31,8 @@ Ein bestätigter JSON-Import ersetzt fachliche Daten atomar und erzeugt eine neu
 
 ## Anmeldung und Grenzen
 
-WebAuthn über SimpleWebAuthn registriert und prüft Passkeys gegen die genaue Origin und RP-ID. D1 hält öffentliche Schlüssel, einmalige Challenges und gehashte Sitzungstokens; private Schlüssel bleiben beim Authentifikator. Ein einmaliger Bootstrap richtet den ersten Administrator ein. Weitere Konten entstehen durch befristete Einladungen. Alternativ stellt `shared-link` eine getrennte gemeinsame Identität mit Verwaltungsrechten bereit; persönliche Auth-Endpunkte sind dann deaktiviert.
+Standard neuer Einrichtungsvorlagen ist `shared-link`: Eine gemeinsame Identität mit Verwaltungsrechten verwendet den privaten Gruppenlink; persönliche Auth-Endpunkte sind deaktiviert. Link, QR-Code und Sitzungen verwenden unverändert die vorhandene Implementierung. Nur die Vorlagen und deren Benutzerführung legen den neuen Standard fest; bestehende Konfigurationen bleiben erhalten.
+
+Optional prüft WebAuthn über SimpleWebAuthn Passkeys gegen genaue Origin und RP-ID. D1 hält öffentliche Schlüssel, einmalige Challenges und gehashte Sitzungstokens; private Schlüssel bleiben beim Authentifikator. Bootstrap und persönliche Einladungen gehören ausschließlich zu diesem optionalen Modus.
 
 Der Worker erzwingt Rechte, Origin-Prüfung, Eingabegrenzen und persistente Rate-Limits. Produktabfragen und Bildproxy verwenden feste HTTPS-Anbieter. Barcodebilder bleiben auf dem Gerät; nur die Produktkennung geht zum Worker. API-Antworten werden nicht im Service-Worker-Cache abgelegt. Grenzen, Domainwechsel und Recovery stehen in [SECURITY.md](SECURITY.md), Entwicklungsregeln in [DEVELOPMENT.md](DEVELOPMENT.md).

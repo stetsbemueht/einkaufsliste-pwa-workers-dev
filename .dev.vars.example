@@ -1,6 +1,6 @@
-AUTH_MODE="passkey"
+AUTH_MODE="shared-link"
 RP_ID="localhost"
 ORIGIN="http://localhost:8787"
 # Generated hashes belong only in the ignored .dev.vars file.
-# Passkeys: npm run setup:local
-# Shared link instead: npm run access:local
+# Default shared link: npm run access:local
+# Optional passkeys: set AUTH_MODE="passkey", then npm run setup:local.

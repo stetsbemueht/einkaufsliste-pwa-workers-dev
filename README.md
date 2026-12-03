@@ -4,7 +4,7 @@ Eine private Einkaufsliste für bis zu fünf Personen, als installierbare PWA au
 
 - Artikel, Geschäfte, frei sortierbare Kategorien und gemeinsame Vorschläge.
 - Einkaufsmodus, Barcode-Scanner, Produktzuordnung, Verlauf und Rückgängig.
-- Passkeys und Einladungen mit QR-Code; alternativ ein gemeinsamer privater Zugangslink.
+- Gemeinsamer privater Zugangslink mit QR-Code; Passkeys optional.
 - Hell-/Dunkelmodus, JSON-Backups und Wiederherstellung.
 
 ## Voraussetzungen
@@ -12,6 +12,17 @@ Eine private Einkaufsliste für bis zu fünf Personen, als installierbare PWA au
 [Node.js 26 LTS](https://nodejs.org/en/about/previous-releases) mit npm, Git und ein aktueller Browser. Unterstützt werden außerdem Node 22 ab 22.13 und Node 24. Für das Hosting genügt ein kostenloser Cloudflare-Account; eigene Domain, E-Mail-Dienst und kostenpflichtige Zusatzdienste sind nicht erforderlich. GitHub oder GitLab sind optional.
 
 Die folgenden Befehle sind für PowerShell geschrieben. Unter anderen Shells die interaktiven Variablen entsprechend setzen.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/shopping-list.webp" width="190" alt="Einkaufsliste mit Kategorien">
+  <img src="docs/screenshots/add-item.webp" width="190" alt="Intelligente Artikeleingabe">
+  <img src="docs/screenshots/shopping-mode.webp" width="190" alt="Einkaufsmodus mit Fortschritt">
+  <img src="docs/screenshots/share-link.webp" width="190" alt="Gemeinsamen Zugang als QR-Code teilen">
+</p>
+
+[Bebilderte Bedienungsanleitung](docs/index.html) – lokal direkt im Browser öffnen. Auf GitHub wird die HTML-Datei als Quelltext angezeigt; die gerenderte Anleitung ist nach Aktivierung von Pages verfügbar. Alle Bilder zeigen künstliche lokale Demodaten; der QR-Link unter `.invalid` öffnet keine echte Liste.
 
 ## Lokal starten
 
@@ -22,13 +33,13 @@ cd einkaufsliste-pwa-workers-dev
 npm ci
 npm run configure
 npm run db:migrate
-npm run setup:local
+npm run access:local
 npm run dev
 ```
 
-Den ausgegebenen vertraulichen **Einrichtungslink** für `http://localhost:8787` öffnen, Namen eingeben und den ersten Passkey erstellen. Eine erfolgreiche Registrierung richtet den Administrator ein und sperrt die Ersteinrichtung dauerhaft. Der Rechner benötigt dafür eine eingerichtete Gerätesperre beziehungsweise einen geeigneten Authentifikator.
+Den ausgegebenen vertraulichen **Zugangslink** für `http://localhost:8787` öffnen. Die Liste ist sofort nutzbar; eine persönliche Registrierung oder ein Passkey ist nicht erforderlich. Auf weiteren Geräten denselben privaten Link verwenden.
 
-`configure` legt nur fehlende `wrangler.jsonc` und `.dev.vars` an. Bestehende Dateien werden erhalten. Die lokale Datenbank liegt unter `.wrangler/`; weder sie noch die beiden Konfigurationsdateien werden versioniert. Den Setup-Befehl nur zur Ersteinrichtung ausführen. Für lokale Entwicklung mit bestehendem Setup direkt `npm run dev` verwenden.
+`configure` legt nur fehlende `wrangler.jsonc` und `.dev.vars` an. Bestehende Dateien werden erhalten. Die lokale Datenbank liegt unter `.wrangler/`; weder sie noch die beiden Konfigurationsdateien werden versioniert. `access:local` nur zur Ersteinrichtung ausführen. Bei bestehendem Zugang direkt `npm run dev` verwenden.
 
 ## Auf Cloudflare einrichten
 
@@ -51,32 +62,36 @@ Diese Schritte einmal für eine **neue, leere Installation** ausführen. Lokale 
    npm run configure -- --production --origin $appOrigin
    ```
 
-   Die echte `database_id` eingeben und **passkey** mit Enter bestätigen. Der Befehl setzt Binding **DB**, `ORIGIN`, `RP_ID` und Worker-Namen. Eine vorhandene Konfiguration wird vorher unter `.wrangler/wrangler-before-configure.jsonc` gesichert. Er erstellt keine Cloudflare-Ressourcen. Account-ID, D1-ID, Origin und RP-ID sind Konfiguration, keine Secrets; sie bleiben hier zur Portabilität trotzdem lokal.
+   Die echte `database_id` eingeben und **shared-link** mit Enter bestätigen. Der Befehl setzt Binding **DB**, `ORIGIN`, `RP_ID` und Worker-Namen. Eine vorhandene Konfiguration wird vorher unter `.wrangler/wrangler-before-configure.jsonc` gesichert. Er erstellt keine Cloudflare-Ressourcen. Account-ID, D1-ID, Origin und RP-ID sind Konfiguration, keine Secrets; sie bleiben hier zur Portabilität trotzdem lokal.
 
-4. Schema anwenden, veröffentlichen und Setup-Secret setzen:
+4. Schema anwenden, veröffentlichen und privaten Zugang einrichten:
 
    ```powershell
    npm run db:migrate:remote
    npm run deploy
-   npm run setup:remote -- --origin $appOrigin
+   npm run access:remote -- --origin $appOrigin
    ```
 
-   Die Migration verwendet ausschließlich die konfigurierte Datenbank. Das erste Deployment stellt die App bereit; ohne Einrichtung hat noch niemand Zugriff auf die Liste. `setup:remote` erzeugt einen Zufallstoken, setzt nur dessen Hash als Worker-Secret und gibt den einmaligen Einrichtungslink aus. Das Setzen des Secrets veröffentlicht eine neue Worker-Version. `.dev.vars` wird nicht hochgeladen.
+   Die Migration verwendet ausschließlich die konfigurierte Datenbank. Das erste Deployment stellt die App bereit; ohne Zugang hat noch niemand Zugriff auf die Liste. `access:remote` erzeugt den Gruppenlink und speichert nur seinen Hash als Worker-Secret. Das Setzen des Secrets veröffentlicht eine neue Worker-Version. `.dev.vars` wird nicht hochgeladen. Bei vorhandenem Zugang diesen Schritt nicht erneut ausführen.
 
-5. Den ausgegebenen `#setup`-Link auf der gewählten HTTPS-Adresse öffnen und den **ersten Administrator samt Passkey** registrieren. Die App anschließend über die normale Adresse öffnen und die Anmeldung prüfen. Einen zweiten unabhängigen Passkey unter Einstellungen hinzufügen.
-6. Unter **Einstellungen → Mitglieder → Person einladen** einen Link oder QR-Code privat teilen. Eingeladene Personen wählen einen Namen und registrieren einen eigenen Passkey. Einladungen gelten sieben Tage, sind einmalig verwendbar und widerrufbar.
+5. Den ausgegebenen vollständigen **`#access`-Link** öffnen und privat aufbewahren. Jede Person mit dem Link kann die gemeinsame Liste und deren Einstellungen verwalten.
+6. Unter **Einstellungen → Gemeinsamer Zugang → Zugang teilen** denselben Link als QR-Code anzeigen, kopieren oder bei unterstütztem Browser nativ teilen. Auf weiteren Smartphones den Link öffnen oder den QR-Code scannen. Es entstehen keine neuen Tokens oder persönlichen Einladungen.
 
-Passkeys gehören zur konfigurierten RP-ID. Eine Neuinstallation verwendet eine neue Datenbank und neue Passkeys. Bei bestehenden Installationen weder Domain noch Anmeldemodus beiläufig ändern; siehe [Sicherheit und Wiederherstellung](docs/SECURITY.md).
+Bereits vorhandene Links und Sitzungen bleiben erhalten. Nur eine bewusste Rotation mit `--rotate` sperrt alte Gruppenlinks und Link-Sitzungen. Bei bestehenden Installationen weder Domain noch Anmeldemodus beiläufig ändern; siehe [Sicherheit und Wiederherstellung](docs/SECURITY.md).
 
-### Alternativ: gemeinsamer privater Link
+### Optional: Passkeys
 
-Bei Schritt 3 **shared-link** wählen und in Schritt 4 statt `setup:remote` Folgendes ausführen:
+Für eine **neue Installation** bei Schritt 3 `passkey` wählen und nach dem Deployment statt `access:remote` folgenden Befehl ausführen:
 
 ```powershell
-npm run access:remote -- --origin $appOrigin
+npm run setup:remote -- --origin $appOrigin
 ```
 
-Den vollständigen `#access`-Link privat an die Gruppe geben. Jede Person damit hat Verwaltungsrechte; persönliche Konten und Einladungen sind in diesem Modus deaktiviert. **Einstellungen → Gemeinsamer Zugang → Zugang teilen** zeigt den QR-Code. Lokal ersetzt `npm run access:local` den Setup-Befehl und aktiviert den Linkmodus in `.dev.vars`. Rotation nur bewusst mit `--rotate`: Sie sperrt alte Links und Link-Sitzungen.
+Den einmaligen `#setup`-Link öffnen, Namen eingeben und den ersten Administrator-Passkey registrieren. Weitere Personen lassen sich anschließend über Einstellungen → Mitglieder per einmaliger Einladung/QR hinzufügen. Lokal vorher `AUTH_MODE="passkey"` in `.dev.vars` setzen und `npm run setup:local` verwenden. Passkeys sind an die RP-ID gebunden; ein bestehender Linkzugang wird dadurch nicht automatisch migriert. Details und Recovery: [SECURITY.md](docs/SECURITY.md).
+
+## Anleitung auf GitHub Pages
+
+Nach eigenem Commit und Push unter **Settings → Pages → Build and deployment → Deploy from a branch** den Branch **main** und Ordner **/docs** wählen und speichern. `docs/.nojekyll` erlaubt die unveränderte statische Auslieferung. GitHub zeigt anschließend die tatsächliche Pages-Adresse an. GitHub Free unterstützt Pages für öffentliche Repositories; private benötigen einen entsprechenden kostenpflichtigen Plan. Die Aktivierung veröffentlicht nur die Anleitung, keine Einkaufsdaten und keine nutzbare Demo-App. [GitHub-Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Auf dem Handy
 

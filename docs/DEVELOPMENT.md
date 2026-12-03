@@ -20,6 +20,21 @@ Client, Worker und gemeinsame Verträge liegen unter `src/`; `scripts/` enthält
 
 Für Browserprüfungen vorher `npx playwright install chromium webkit` ausführen; unter Linux gegebenenfalls `--with-deps` ergänzen. Playwright startet isolierte Worker und leere lokale Datenbanken auf 8788/8789. Kamera-Fixtures werden erzeugt, virtuelle Passkeys verwenden keine echten Konten. Echte Cloudflare-Zugangsdaten werden dafür nicht benötigt.
 
+Neue Einrichtungsvorlagen wählen `shared-link`. Der bestehende serverseitige Fallback für ältere Konfigurationen und sämtliche Authentifizierungsabläufe bleiben unverändert. Passkeys werden ausschließlich bei bewusst gewähltem Modus eingerichtet.
+
+## Anleitung und Demo-Bilder
+
+`docs/index.html` direkt öffnen oder den Ordner `docs/` statisch ausliefern. Die Seite benötigt weder Build noch Backend. GitHub Pages verwendet `main` und `/docs`; die Aktivierung erfolgt bewusst nach eigener Freigabe, siehe README.
+
+```powershell
+npx playwright install chromium
+npm run docs:screenshots
+```
+
+Der Befehl erzeugt echte, einheitliche WebP-Aufnahmen in `docs/screenshots/`. Er verwendet den vorhandenen Testserver mit einer neuen lokalen D1 auf Port 8790, künstliche Artikel, einen lokalen Produktkatalog und die vorhandene Kamera-Fixture. Die reservierte `.invalid`-Adresse wird nur im Demo-Browser auf Loopback abgebildet. Der öffentlich erkennbare Demo-Code ist kein Geheimnis und gewährt außerhalb dieses kurzlebigen Testservers keinen Zugang. Die echte Linkprüfung erzeugt den QR-Code aus genau diesem Demo-Link. Nach der Aufnahme wird der Server beendet; echte Konfiguration und Sessions bleiben unangetastet.
+
+Die Kamera-Fixture zeigt zunächst einen unvollständigen und anschließend einen lesbaren Testbarcode. Das ist keine Aufnahme eines echten Produkts und kein Nachweis einer externen Produktdatenbankabfrage. Reale Geräteprüfgrenzen stehen unten. Temporäre Demo-Zustände bleiben ignoriert unter `.wrangler/`; nur die Demo-Screenshots gehören ins Repository. HTML, CSS und Bilder liegen vollständig unter `docs/`, ohne externe Ressourcen oder fest eingebauten Repository-/Produktionshost.
+
 Für Hot Reload `ORIGIN` in `.dev.vars` auf `http://localhost:5173` setzen, `RP_ID="localhost"` erhalten und den lokalen Worker neu starten. Dann `dev:ui` in einem zweiten Terminal starten. Alle Browserzugriffe müssen dieselbe gewählte Origin verwenden; der Vite-Modus registriert keinen Service Worker. PWA-/Offline-Verhalten über `npm run dev` auf 8787 prüfen und dafür die Origin zurücksetzen.
 
 ## Migrationen und Sync-Regeln

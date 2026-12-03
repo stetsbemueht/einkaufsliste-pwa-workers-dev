@@ -21,7 +21,7 @@
     },
   ],
   "vars": {
-    "AUTH_MODE": "passkey",
+    "AUTH_MODE": "shared-link",
     "RP_ID": "localhost",
     "ORIGIN": "http://localhost:8787",
   },

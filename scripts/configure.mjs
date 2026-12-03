@@ -61,8 +61,8 @@ async function main() {
     ).trim();
     const authMode =
       value('--auth-mode') ??
-      ((await input.question('Anmeldung passkey oder shared-link [passkey]: ')).trim() ||
-        'passkey');
+      ((await input.question('Anmeldung shared-link oder passkey [shared-link]: ')).trim() ||
+        'shared-link');
     const origin = new URL(rawOrigin.trim());
     if (
       origin.protocol !== 'https:' ||

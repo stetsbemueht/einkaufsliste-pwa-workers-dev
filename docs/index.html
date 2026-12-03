@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Kurze Anleitung zur gemeinsamen Einkaufsliste: Artikel, Barcode-Scanner, Einkaufsmodus und privater Zugangslink."
+    />
+    <title>Einkaufsliste · Bedienungsanleitung</title>
+    <link rel="stylesheet" href="guide.css" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
+    <header class="topbar">
+      <a class="brand" href="#start"><span aria-hidden="true">✓</span> Einkaufsliste</a>
+      <nav aria-label="Anleitung">
+        <a href="#liste">Verwenden</a><a href="#scanner">Scannen</a><a href="#teilen">Teilen</a>
+      </nav>
+    </header>
+    <main id="inhalt">
+      <section class="hero" id="start" aria-labelledby="titel">
+        <div class="hero-copy">
+          <p class="eyebrow">Bedienungsanleitung</p>
+          <h1 id="titel">Eure gemeinsame Einkaufsliste.</h1>
+          <p class="intro">
+            So verwendet ihr die Liste zu Hause und im Geschäft. Änderungen werden zwischen euren
+            Geräten synchronisiert.
+          </p>
+          <a class="button" href="#liste">Liste verwenden</a>
+          <p class="hosting">
+            Kostenlos selbst hostbar auf Cloudflare Workers im Free-Tarif. Die Einrichtung steht in
+            der README des Projekts.
+          </p>
+          <div class="start-note">
+            <strong>Ein Link für eure Gruppe</strong>
+            <p>
+              Den privaten Zugangslink öffnen und loslegen. Für den normalen Zugang braucht ihr
+              keinen Passkey und kein persönliches Konto.
+            </p>
+          </div>
+        </div>
+        <figure class="hero-phone">
+          <img
+            src="screenshots/shopping-list.webp"
+            width="390"
+            height="844"
+            alt="Hauptansicht mit offenen Artikeln, Kategorien und eingeklapptem Erledigt-Bereich"
+            fetchpriority="high"
+          />
+          <figcaption>Beispiel mit künstlichen Einkaufsdaten</figcaption>
+        </figure>
+      </section>
+      <section class="chapter" id="liste" aria-labelledby="liste-titel">
+        <div class="chapter-copy">
+          <p class="eyebrow">Die Liste im Alltag</p>
+          <h2 id="liste-titel">Aufschreiben und abhaken.</h2>
+          <ol class="steps">
+            <li>
+              <strong>Artikel hinzufügen</strong>
+              <p>
+                Unter „Was brauchen wir?“ den Namen eingeben. Menge, Kategorie und Geschäft bei
+                Bedarf anpassen, dann mit Plus oder Enter speichern.
+              </p>
+            </li>
+            <li>
+              <strong>Bearbeiten oder löschen</strong>
+              <p>
+                Den Artikelnamen antippen. Im Dialog Angaben ändern und speichern oder den Artikel
+                löschen.
+              </p>
+            </li>
+            <li>
+              <strong>Einkauf festhalten</strong>
+              <p>
+                Die Checkbox hakt einen Artikel ab. „Erledigt“ aufklappen, um ihn wieder zu öffnen.
+                „Erledigte löschen“ räumt die Liste auf; Rückgängig bleibt über den angebotenen
+                Undo-Schritt möglich.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <figure class="phone">
+          <img
+            src="screenshots/shopping-mode.webp"
+            width="390"
+            height="844"
+            alt="Einkaufsmodus mit erledigten Artikeln und Fortschrittsanzeige"
+            loading="lazy"
+          />
+          <figcaption>Der Fortschritt ist im Einkaufsmodus sichtbar.</figcaption>
+        </figure>
+      </section>
+      <section class="chapter reverse" id="eingabe" aria-labelledby="eingabe-titel">
+        <div class="chapter-copy">
+          <p class="eyebrow">Intelligente Eingabe</p>
+          <h2 id="eingabe-titel">Bekanntes schneller finden.</h2>
+          <ul class="details">
+            <li>
+              Beim Tippen erscheinen allgemeine und gelernte Vorschläge. Eine Auswahl bleibt vor dem
+              Speichern bearbeitbar.
+            </li>
+            <li>
+              Bekannte Artikel erhalten eine passende Kategorie. Ihr könnt die Zuordnung jederzeit
+              korrigieren.
+            </li>
+            <li>
+              Kategorien am Griff neben dem Namen verschieben. Die Reihenfolge gilt für alle
+              Geschäfte und Geräte.
+            </li>
+            <li>
+              Mengen und Geschäft direkt angeben. Ohne ausgewähltes Geschäft beginnt ein neuer
+              Artikel mit „Ohne Geschäft“.
+            </li>
+          </ul>
+        </div>
+        <figure class="phone">
+          <img
+            src="screenshots/add-item.webp"
+            width="390"
+            height="844"
+            alt="Eingabe Kaffe mit Vorschlägen wie Kaffee und Kaffeebohnen"
+            loading="lazy"
+          />
+          <figcaption>Vorschläge funktionieren auch ohne Verbindung.</figcaption>
+        </figure>
+      </section>
+      <section class="scanner-section" id="scanner" aria-labelledby="scanner-titel">
+        <div class="section-intro">
+          <p class="eyebrow">Barcode-Scanner</p>
+          <h2 id="scanner-titel">Den Barcode vor die Kamera halten.</h2>
+          <p>
+            Den Scanner neben der Eingabe öffnen und den Kamerazugriff erlauben. Die Ziffern lassen
+            sich alternativ von Hand eingeben.
+          </p>
+        </div>
+        <div class="scanner-pair">
+          <figure class="phone">
+            <img
+              src="screenshots/barcode-scanner.webp"
+              width="390"
+              height="844"
+              alt="Echter Kamera-Scanner mit Scanrahmen und manueller Codeeingabe"
+              loading="lazy"
+            />
+            <figcaption>Kameraansicht mit kontrolliertem Testbild</figcaption>
+          </figure>
+          <figure class="phone">
+            <img
+              src="screenshots/product-recognition.webp"
+              width="390"
+              height="844"
+              alt="Haferdrink aus dem lokalen Demo-Produktkatalog nach einem erkannten Barcode"
+              loading="lazy"
+            />
+            <figcaption>Erkanntes Produkt aus dem Demokatalog</figcaption>
+          </figure>
+        </div>
+        <div class="scanner-notes">
+          <p>
+            <strong>Produkt erkannt?</strong> Angaben prüfen und zur Liste hinzufügen. Ein
+            unbekanntes Produkt könnt ihr selbst benennen und zuordnen.
+          </p>
+          <p>
+            <strong>Eine Alternative?</strong> Passende Vorschläge prüfen und bewusst bestätigen.
+            Gemerkte Alternativen werden bei späteren Scans wiedererkannt; ein ähnliches Produkt
+            wird nicht ungefragt abgehakt.
+          </p>
+        </div>
+      </section>
+      <section class="text-chapter" id="einkaufen" aria-labelledby="einkaufen-titel">
+        <p class="eyebrow">Im Geschäft</p>
+        <h2 id="einkaufen-titel">Einkaufsmodus starten.</h2>
+        <p>
+          Oben „Einkaufsmodus“ öffnen und bei Bedarf ein Geschäft auswählen. Große Checkboxen
+          erlauben manuelles Abhaken; bekannte Barcodes können nacheinander gescannt werden. Die
+          Fortschrittsanzeige zählt erledigte und offene Artikel. Über Schließen kehrt ihr zur Liste
+          zurück.
+        </p>
+      </section>
+      <section class="chapter" id="teilen" aria-labelledby="teilen-titel">
+        <div class="chapter-copy">
+          <p class="eyebrow">Gemeinsam verwenden</p>
+          <h2 id="teilen-titel">Denselben Zugang weitergeben.</h2>
+          <ol class="steps">
+            <li>
+              <strong>Zugang anzeigen</strong>
+              <p>
+                „Einstellungen → Gemeinsamer Zugang → Zugang teilen“ öffnen. Falls der Browser den
+                Link noch nicht kennt, den vorhandenen vollständigen Zugangslink einmal einfügen.
+              </p>
+            </li>
+            <li>
+              <strong>Kopieren, teilen oder scannen</strong>
+              <p>
+                „Link kopieren“ verwenden, bei unterstütztem Browser „Teilen“ wählen oder den
+                QR-Code mit dem anderen Smartphone scannen. Der QR-Code enthält genau euren
+                bestehenden Link.
+              </p>
+            </li>
+            <li>
+              <strong>Auf dem zweiten Gerät öffnen</strong>
+              <p>
+                Einmal online laden. Danach erscheinen gemeinsame Änderungen automatisch. Ein neuer
+                Link oder eine persönliche Registrierung ist dafür nicht nötig.
+              </p>
+            </li>
+          </ol>
+          <aside class="privacy">
+            <strong>Privat weitergeben</strong>
+            <p>
+              Wer den Link oder QR-Code hat, kann eure Liste und ihre Einstellungen verwalten. Das
+              Beispielbild zeigt ausschließlich einen ungültigen Demo-Zugang unter
+              <code>.invalid</code>.
+            </p>
+          </aside>
+        </div>
+        <figure class="phone">
+          <img
+            src="screenshots/share-link.webp"
+            width="390"
+            height="844"
+            alt="Gemeinsamen Zugang als lokal erzeugten QR-Code anzeigen und Link kopieren"
+            loading="lazy"
+          />
+          <figcaption>Demo-Link · kein Zugang zu einer echten Liste</figcaption>
+        </figure>
+      </section>
+      <section class="chapter reverse" id="mehr" aria-labelledby="mehr-titel">
+        <div class="chapter-copy">
+          <p class="eyebrow">Weitere Funktionen</p>
+          <h2 id="mehr-titel">Auch unterwegs verfügbar.</h2>
+          <dl>
+            <dt>Offline weiterarbeiten</dt>
+            <dd>
+              Die App vorher einmal online öffnen. Änderungen bleiben auf dem Gerät gespeichert und
+              werden später synchronisiert. Bei ausstehenden Änderungen keine Browserdaten löschen.
+            </dd>
+            <dt>Hell oder dunkel</dt>
+            <dd>
+              Unter „Einstellungen → Erscheinungsbild“ Hell, Dunkel oder die Systemeinstellung
+              wählen.
+            </dd>
+            <dt>Auf dem Home-Bildschirm</dt>
+            <dd>
+              Auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“, unter Android „App
+              installieren“ verwenden.
+            </dd>
+            <dt>Backup und Wiederherstellung</dt>
+            <dd>
+              Unter Einstellungen ein JSON-Backup exportieren. Zum Wiederherstellen die Datei
+              wählen, Vorschau prüfen und das Ersetzen bestätigen. Vorher sichern: Ein Import
+              ersetzt die Einkaufsdaten und kann alte Offline-Änderungen zur Prüfung anhalten.
+            </dd>
+          </dl>
+        </div>
+        <figure class="phone">
+          <img
+            src="screenshots/dark-mode.webp"
+            width="390"
+            height="844"
+            alt="Hauptansicht der Einkaufsliste im dunklen Erscheinungsbild"
+            loading="lazy"
+          />
+          <figcaption>Das Erscheinungsbild folgt auf Wunsch dem System.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Alle Bilder stammen aus der echten Anwendung mit künstlichen lokalen Daten. Scannerbilder
+        verwenden eine simulierte Kamera. Diese Seite ist eine statische Anleitung ohne Anmeldung,
+        Tracking oder Backend-Verbindung.
+      </p>
+      <a href="#start">Zum Anfang</a>
+    </footer>
+  </body>
+</html>

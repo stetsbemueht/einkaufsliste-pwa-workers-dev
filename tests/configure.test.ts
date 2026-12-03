@@ -28,7 +28,7 @@ it('erstellt neutrale lokale Dateien und erhält vorhandene Konfiguration und Se
     await run(root);
     const config = JSON.parse(await readFile(join(root, 'wrangler.jsonc'), 'utf8'));
     expect(config.vars).toMatchObject({
-      AUTH_MODE: 'passkey',
+      AUTH_MODE: 'shared-link',
       RP_ID: 'localhost',
       ORIGIN: 'http://localhost:8787',
     });
@@ -36,6 +36,7 @@ it('erstellt neutrale lokale Dateien und erhält vorhandene Konfiguration und Se
       binding: 'DB',
       database_id: '00000000-0000-0000-0000-000000000000',
     });
+    expect(await readFile(join(root, '.dev.vars'), 'utf8')).toContain('AUTH_MODE="shared-link"');
     await writeFile(join(root, 'wrangler.jsonc'), '// Existing private configuration\n');
     await writeFile(join(root, '.dev.vars'), 'PRIVATE_LOCAL_SETTING="keep"\n');
     await run(root);
@@ -43,6 +44,21 @@ it('erstellt neutrale lokale Dateien und erhält vorhandene Konfiguration und Se
       '// Existing private configuration\n',
     );
     expect(await readFile(join(root, '.dev.vars'), 'utf8')).toBe('PRIVATE_LOCAL_SETTING="keep"\n');
+  });
+});
+it('verwendet bei neuer Produktionskonfiguration ohne Modusauswahl den Shared Link', async () => {
+  await fixture(async (root) => {
+    const execution = run(root, [
+      '--production',
+      '--origin',
+      'https://demo.example.workers.dev',
+      '--database-id',
+      '12345678-1234-4234-8234-123456789abc',
+    ]);
+    execution.child.stdin?.end('\n');
+    await execution;
+    const config = JSON.parse(await readFile(join(root, 'wrangler.jsonc'), 'utf8'));
+    expect(config.vars.AUTH_MODE).toBe('shared-link');
   });
 });
 it('erzeugt eine eigene Produktionskonfiguration mit passender RP-ID ohne Netzwerkanfragen', async () => {
